@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-hand: "Caveat", cursive;
+}
+
+:root {
+  --cream-canvas: #F3EFE6;
+  --paper-inner: #FBF8F2;
+  --ink-black: #111111;
+  --body-gray: #5E5A54;
+  --soft-gray: #8C877F;
+  --brand-orange: #E8891A;
+  --brand-orange-hover: #F29A2E;
+  --brand-orange-pressed: #CF7710;
+  --warm-brown: #3B2B20;
+  --beige-card: #E9DDC8;
+  --clothespin-wood: #B98A5A;
+  --heart-pin: #F0506E;
+  --chat-blue: #2F7BFF;
+  --chat-gray: #26262B;
+  --night-screen: #0D0D10;
+  --burgundy-deep: #4e0a15;
+  --burgundy-rich: #6b1120;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* Accessible focus ring everywhere */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #E8891A;
+  outline-offset: 2px;
+}
+
+/* Primary Brand Orange CTA Button token */
+.btn-brand-orange {
+  background-color: #E8891A;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(232, 137, 26, 0.35);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, opacity 180ms ease;
+}
+
+.btn-brand-orange:hover:not(:disabled) {
+  background-color: #F29A2E;
+  transform: translateY(-2px);
+}
+
+.btn-brand-orange:active:not(:disabled) {
+  background-color: #CF7710;
+  transform: scale(0.96);
+}
+
+.btn-brand-orange:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Cream #F3EFE6 paper canvas with faint 4% linen crosshatch texture */
+.paper-cream {
+  background-color: #F3EFE6;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(59, 43, 32, 0.04) 0px,
+      rgba(59, 43, 32, 0.04) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(59, 43, 32, 0.04) 0px,
+      rgba(59, 43, 32, 0.04) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+/* Custom GPU-only animations */
+@keyframes filmStripDriftDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes filmStripDriftUp {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes curtainSway {
+  0%,
+  100% {
+    transform: skewX(-0.55deg);
+  }
+  50% {
+    transform: skewX(0.55deg);
+  }
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes pinShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  16% {
+    transform: translate3d(-10px, 0, 0);
+  }
+  33% {
+    transform: translate3d(9px, 0, 0);
+  }
+  50% {
+    transform: translate3d(-7px, 0, 0);
+  }
+  66% {
+    transform: translate3d(6px, 0, 0);
+  }
+  83% {
+    transform: translate3d(-3px, 0, 0);
+  }
+}
+
+@keyframes ringGentleShake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  65% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes typingWave {
+  0%,
+  60%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translate3d(0, -4px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes ringOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringCounterOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes garlandSway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes polaroidBreathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes orangeWipe {
+  0% {
+    background-position: 100% 0%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.animate-film-down {
+  animation: filmStripDriftDown 30s linear infinite;
+}
+
+.animate-film-up {
+  animation: filmStripDriftUp 30s linear infinite;
+}
+
+.animate-curtain-sway {
+  animation: curtainSway 6s ease-in-out infinite;
+}
+
+.animate-soft-pulse {
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
+
+.animate-pin-shake {
+  animation: pinShake 450ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-ring-shake {
+  animation: ringGentleShake 300ms ease-in-out both;
+}
+
+.animate-ring-orbit {
+  animation: ringOrbit 60s linear infinite;
+}
+
+.animate-ring-counter {
+  animation: ringCounterOrbit 60s linear infinite;
+}
+
+.animate-orange-wipe {
+  background-image: linear-gradient(90deg, #E8891A 0%, #E8891A 50%, #111111 50%, #111111 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: orangeWipe 500ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+}
+
+/* Velvet theater curtain pleats */
+.curtain-pleats {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #450710 0px,
+    #7f1323 18px,
+    #b62337 36px,
+    #dc4658 48px,
+    #921627 64px,
+    #450710 82px
+  );
+  background-size: 82px 100%;
+}
+
+/* Soft cream doodle pattern background (legacy alias pointing to paper-cream) */
+.doodle-wall {
+  background-color: #F3EFE6;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(59, 43, 32, 0.04) 0px,
+      rgba(59, 43, 32, 0.04) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(59, 43, 32, 0.04) 0px,
+      rgba(59, 43, 32, 0.04) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+/* 3D Flipbook helpers */
+.magazine-perspective {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Respect prefers-reduced-motion across all animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-film-down,
+  .animate-film-up,
+  .animate-curtain-sway,
+  .animate-soft-pulse,
+  .animate-ring-orbit,
+  .animate-ring-counter {
+    animation: none !important;
+  }
+  .animate-orange-wipe {
+    animation: none !important;
+    background-image: none;
+    color: #E8891A;
+  }
+}
